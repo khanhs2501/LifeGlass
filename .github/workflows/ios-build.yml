@@ -5,6 +5,7 @@ on:
       - "ios/**"
       - ".github/workflows/ios-build.yml"
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: macos-15
@@ -17,4 +18,19 @@ jobs:
         run: xcodegen generate
       - name: Build for iOS Simulator
         working-directory: ios
-        run: xcodebuild -project LifeGlass.xcodeproj -scheme LifeGlass -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+        run: |
+          xcodebuild \
+            -project LifeGlass.xcodeproj \
+            -scheme LifeGlass \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Upload simulator build for inspection
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LifeGlass-iOS-Simulator-build
+          path: ios/build/Build/Products/Debug-iphonesimulator/LifeGlass.app
+          if-no-files-found: error
+          retention-days: 7
