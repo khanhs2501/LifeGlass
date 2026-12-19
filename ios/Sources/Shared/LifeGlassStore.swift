@@ -1,4 +1,5 @@
 import Foundation
+import WidgetKit
 
 enum LifeGlassStore {
     static let suite = UserDefaults(suiteName: "group.com.khanhs2501.LifeGlass")
@@ -17,17 +18,31 @@ enum LifeGlassStore {
         set {
             guard let data = try? JSONEncoder().encode(newValue) else { return }
             suite?.set(data, forKey: tasksKey)
+            refreshWidget()
         }
     }
 
     static var water: Int {
-        get { suite?.integer(forKey: waterKey) ?? 3 }
-        set { suite?.set(newValue, forKey: waterKey) }
+        get {
+            guard suite?.object(forKey: waterKey) != nil else { return 3 }
+            return suite?.integer(forKey: waterKey) ?? 3
+        }
+        set {
+            suite?.set(min(max(newValue, 0), 8), forKey: waterKey)
+            refreshWidget()
+        }
     }
 
     static var focusMinutes: Int {
         get { suite?.integer(forKey: focusKey) ?? 0 }
-        set { suite?.set(newValue, forKey: focusKey) }
+        set {
+            suite?.set(max(newValue, 0), forKey: focusKey)
+            refreshWidget()
+        }
+    }
+
+    private static func refreshWidget() {
+        WidgetCenter.shared.reloadTimelines(ofKind: "LifeGlassWidget")
     }
 }
 
