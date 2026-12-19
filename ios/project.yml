@@ -1,0 +1,57 @@
+name: LifeGlass
+options:
+  bundleIdPrefix: com.khanhs2501
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  LifeGlass:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/App
+      - path: Sources/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khanhs2501.LifeGlass
+        INFOPLIST_KEY_CFBundleDisplayName: LifeGlass
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_ENTITLEMENTS: LifeGlass.entitlements
+    entitlements:
+      path: LifeGlass.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.khanhs2501.LifeGlass
+    dependencies:
+      - target: LifeGlassWidget
+        embed: true
+  LifeGlassWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/Widget
+      - path: Sources/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khanhs2501.LifeGlass.Widget
+        INFOPLIST_KEY_CFBundleDisplayName: LifeGlass Widget
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        SKIP_INSTALL: YES
+        CODE_SIGN_ENTITLEMENTS: Widget.entitlements
+    entitlements:
+      path: Widget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.khanhs2501.LifeGlass
+schemes:
+  LifeGlass:
+    build:
+      targets:
+        LifeGlass: all
+        LifeGlassWidget: all
