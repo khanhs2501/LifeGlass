@@ -1,0 +1,11 @@
+{
+  "name": "LifeGlass — Life Dashboard",
+  "short_name": "LifeGlass",
+  "description": "Bảng điều khiển cuộc sống cá nhân",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090f1e",
+  "theme_color": "#0a1020",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
